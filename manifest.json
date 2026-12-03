@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  
+  "name": "KaliBasenji42 - Fun",
+  "description": "Does easter egg effects on my website (KaliBasenji.xeroideas.org) on all websites.",
+  "version": "1.0",
+  
+  "icons": {
+    "16": "imgs/icon16.png",
+    "32": "imgs/icon32.png",
+    "48": "imgs/icon48.png",
+    "128": "imgs/icon128.png"
+  },
+  
+  "content_scripts": [{
+    "js": ["script.js"],
+    "run_at": "document_idle",
+    "matches": ["*://*/*"],
+    "exclude_matches": [
+      "https://kalibasenji.xeroideas.org/*",
+      "https://kalibasenji42.github.io/*"
+    ]
+  }],
+  
+  "permissions": ["tabs"],
+  
+  "action": {
+    "default_title": "KB42 - Fun",
+    "default_popup": "popup.html"
+  }
+}
