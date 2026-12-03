@@ -25,6 +25,7 @@ fun.mouseY = 0;
 fun.load = function() { // Select effected elements
   fun.elems = document.querySelectorAll('body *');
 }
+fun.load(); // Call load
 
 fun.spinRotate = 0; // Initial degrees
 
@@ -285,15 +286,16 @@ fun.explosion = function(xPos, yPos) {
   
   // Play Audio
   
-  let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
+  //let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
   //console.log('Homepage: ' + rootDir);
   
   let boom; // Boom audio
-  let boomFile = 'assets/audio/boom.mp3'; // File Path
-  if(Math.random() < 0.1) boomFile = 'assets/audio/meow.mp3'; // Goofy Boom (Rare)
+  let boomFile = 'https://kalibasenji.xeroideas.org/assets/audio/boom.mp3'; // File Path
+  if(Math.random() < 0.1) boomFile = 'https://kalibasenji.xeroideas.org/assets/audio/meow.mp3'; // Goofy Boom (Rare)
   
-  if(rootDir) boom = new Audio(boomFile);
-  else boom = new Audio('../../' + boomFile);
+  //if(rootDir) boom = new Audio(boomFile);
+  boom = new Audio(boomFile);
+  //else boom = new Audio('../../' + boomFile);
   boom.play();
   
   // Create Explosion
@@ -320,7 +322,7 @@ fun.explosion = function(xPos, yPos) {
   `;
   explosionMarkElem.style.left = 'calc(' + xPos + 'px - 8rem)';
   explosionMarkElem.style.top = 'calc(' + yPos + 'px - 8rem)';
-  explosionMarkElem.innerHTML = 'âœ¶'
+  explosionMarkElem.innerHTML = '✶'
   explosionMarkElem.style.rotate = '' + (Math.random() * 360) + 'deg';
   document.querySelector('body').appendChild(explosionMarkElem);
   window.setTimeout(() => { // Appear after later
@@ -401,7 +403,7 @@ fun.explosion = function(xPos, yPos) {
   `;
   explosionEmojiElem.style.left = 'calc(' + xPos + 'px - 2rem)';
   explosionEmojiElem.style.top = 'calc(' + yPos + 'px - 2rem)';
-  explosionEmojiElem.innerHTML = 'ðŸ’¥'
+  explosionEmojiElem.innerHTML = '💥'
   document.querySelector('body').appendChild(explosionEmojiElem);
   window.setTimeout(() => { // Animation
     explosionEmojiElem.style.transform = 'scale(20)';
@@ -416,7 +418,7 @@ fun.explosion = function(xPos, yPos) {
 
 fun.ratActive = false; // Wether it has been activated
 fun.ratBagelsActive = false; // Wether bagels are active
-fun.ratImagePath = 'projects/c/assets/images/'; // Path to rat images
+fun.ratImagePath = 'https://kalibasenji.xeroideas.org/projects/c/assets/images/'; // Path to rat images
 fun.ratBagelsImage = 'Bagels.png'; // File name of bagels image
 fun.ratImages = [
   'Rat1.png',
@@ -477,6 +479,8 @@ fun.ratSheet.replace(`
   display: none;
   position: fixed;
   
+  transition: none !important;
+  
   top: 0;
   left: 0;
   
@@ -506,10 +510,10 @@ fun.ratInitBagels = function() {
   
   // Image Path
   
-  let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
+  //let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
   
   let bagelsImageSrc = fun.ratImagePath + fun.ratBagelsImage; // Image source
-  if(!rootDir) bagelsImageSrc = '../../' + bagelsImageSrc;
+  //if(!rootDir) bagelsImageSrc = '../../' + bagelsImageSrc;
   
   console.log('Init Bagels (' + bagelsImageSrc + ')'); // Log
   
@@ -532,10 +536,10 @@ fun.rat = function(index = -1) {
     index = Math.floor(Math.random() * fun.ratImages.length); // Random
   }
   
-  let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
+  //let rootDir = window.location.href.search('project') < 0; // Whether we are on the homepage
   
   let ratImageSrc = fun.ratImagePath + fun.ratImages[index]; // Image source
-  if(!rootDir) ratImageSrc = '../../' + ratImageSrc;
+  //if(!rootDir) ratImageSrc = '../../' + ratImageSrc;
   
   console.log('Summoned Rainbow Rat (' + ratImageSrc + ')'); // Log
   
